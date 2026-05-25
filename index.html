@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess the Number Game</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f2f2f2;
+      padding-top: 50px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      display: inline-block;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    #msg {
+      margin-top: 15px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>🎮 Guess the Number (1–10)</h1>
+  <p>Click a number and see if you win!</p>
+
+  <div id="buttons"></div>
+
+  <div id="msg"></div>
+
+  <button onclick="resetGame()">🔄 New Game</button>
+</div>
+
+<script>
+  let secret = Math.floor(Math.random() * 10) + 1;
+
+  const buttonsDiv = document.getElementById("buttons");
+  const msg = document.getElementById("msg");
+
+  for (let i = 1; i <= 10; i++) {
+    let btn = document.createElement("button");
+    btn.innerText = i;
+    btn.onclick = function () {
+      if (i === secret) {
+        msg.innerText = "🎉 You WIN! The number was " + secret;
+      } else {
+        msg.innerText = "❌ Try again!";
+      }
+    };
+    buttonsDiv.appendChild(btn);
+  }
+
+  function resetGame() {
+    secret = Math.floor(Math.random() * 10) + 1;
+    msg.innerText = "";
+  }
+</script>
+
+</body>
+</html>
